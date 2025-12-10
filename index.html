@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cajero Automático - Bolivia</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <div class="atm-machine">
+
+    <!-- Pantalla -->
+    <div class="atm-screen">
+      <div class="screen-header">
+        <div class="bank-logo">🏦 BANCO BOLIVIA</div>
+        <div class="screen-time" id="current-time"></div>
+      </div>
+
+      <div class="screen-content">
+        <h1 class="screen-title">Cajero Automático - Bolivia</h1>
+
+        <div class="mb-4">
+          <label class="form-label screen-label">Ingrese el monto a retirar:</label>
+          <div class="input-group input-group-lg">
+            <span class="input-group-text">Bs</span>
+            <input type="text" id="monto" class="form-control display-monto" readonly>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <button class="btn btn-success btn-lg btn-atm" onclick="procesarRetiro()">
+            💰 Retirar
+          </button>
+        </div>
+
+        <div id="error-container" class="mt-3"></div>
+      </div>
+    </div>
+
+    <!-- Ranura -->
+    <div class="cash-slot">
+      <div class="slot-label">RETIRE SU DINERO</div>
+      <div class="slot-opening" id="slot-opening">
+        <div class="slot-light"></div>
+      </div>
+    </div>
+
+    <!-- Teclado -->
+    <div class="keypad">
+      <div class="keypad-row">
+        <div class="key" onclick="agregarDigito('1')">1</div>
+        <div class="key" onclick="agregarDigito('2')">2</div>
+        <div class="key" onclick="agregarDigito('3')">3</div>
+      </div>
+      <div class="keypad-row">
+        <div class="key" onclick="agregarDigito('4')">4</div>
+        <div class="key" onclick="agregarDigito('5')">5</div>
+        <div class="key" onclick="agregarDigito('6')">6</div>
+      </div>
+      <div class="keypad-row">
+        <div class="key" onclick="agregarDigito('7')">7</div>
+        <div class="key" onclick="agregarDigito('8')">8</div>
+        <div class="key" onclick="agregarDigito('9')">9</div>
+      </div>
+      <div class="keypad-row">
+        <div class="key key-special" onclick="procesarRetiro()">✓</div>
+        <div class="key" onclick="agregarDigito('0')">0</div>
+        <div class="key key-special" onclick="limpiarMonto()">✗</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="resultModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content result-modal">
+        <div class="modal-header">
+          <h5 class="modal-title"> Transacción Exitosa</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="total-dispensado">
+            Total: <span id="total-display"></span> Bs
+          </div>
+          <h6 class="desglose-title">Desglose:</h6>
+          <div id="billetes-container"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal" onclick="limpiarMonto()">Aceptar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
